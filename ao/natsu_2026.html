@@ -939,7 +939,6 @@ const DATE_CARDS = [
     id: '0810', title: '8月10日（月）', date: '2026.08.10',
     todayItems: [
       { label: 'ベーシック算数　２回目',     stateKey: 'date_0810_sansu2' },
-      { label: 'ベーシック算数　復習テスト', stateKey: 'date_0810_sansu_test' },
       { label: '公文算数',                   stateKey: 'date_0810_kumon' },
       { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0810_yondemi' },
     ]
@@ -1344,6 +1343,7 @@ function rebuildDateCardRows() {
 
 function buildSummerCard() {
   const body = document.getElementById('summerCardBody');
+  if (!body) return;
   let html = '';
   SUMMER_SECTIONS.forEach((sec, si) => {
     html += `<div class="sub-section-label">${sec.label}</div>`;
