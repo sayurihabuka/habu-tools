@@ -350,6 +350,19 @@
   .item-type-badge.badge-blue { background: #e3eeff; color: #1565c0; border: 1.5px solid #90b4f8; }
   .item-row.checked .item-type-badge { opacity: 0.4; }
 
+  .item-link-btn {
+    font-size: 13px;
+    color: var(--accent-blue);
+    text-decoration: none;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--accent-blue-light);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+  .item-link-btn:hover { background: var(--accent-blue); color: white; }
+  .item-row.checked .item-link-btn { opacity: 0.4; }
+
   /* Day color themes */
   /* 月 ピンク */
   .day-mon { background: #ffffff; }
@@ -524,7 +537,7 @@
     <span class="progress-count" id="overallCount">0 / 0</span>
   </div>
 
-  <!-- 夏期講習期間 -->
+  <!-- 夏期講習期間（非表示）
   <div class="summer-card" id="summerCard">
     <div class="summer-card-header" onclick="toggleSummerCard()">
       <div class="summer-card-icon">🏫</div>
@@ -536,6 +549,80 @@
     </div>
     <div class="summer-card-body" id="summerCardBody">
     </div>
+  </div>
+  -->
+
+  <!-- 日付別タブ（8/8〜8/13） -->
+  <div class="summer-card collapsed" id="dateCard_0808">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0808')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月8日（土）</h2>
+        <div class="summer-card-period">2026.08.08</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0808"></div>
+  </div>
+
+  <div class="summer-card collapsed" id="dateCard_0809">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0809')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月9日（日）</h2>
+        <div class="summer-card-period">2026.08.09</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0809"></div>
+  </div>
+
+  <div class="summer-card collapsed" id="dateCard_0810">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0810')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月10日（月）</h2>
+        <div class="summer-card-period">2026.08.10</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0810"></div>
+  </div>
+
+  <div class="summer-card collapsed" id="dateCard_0811">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0811')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月11日（火）</h2>
+        <div class="summer-card-period">2026.08.11</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0811"></div>
+  </div>
+
+  <div class="summer-card collapsed" id="dateCard_0812">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0812')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月12日（水）</h2>
+        <div class="summer-card-period">2026.08.12</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0812"></div>
+  </div>
+
+  <div class="summer-card collapsed" id="dateCard_0813">
+    <div class="summer-card-header" onclick="toggleCard('dateCard_0813')">
+      <div class="summer-card-icon">📅</div>
+      <div class="summer-card-title">
+        <h2>8月13日（木）</h2>
+        <div class="summer-card-period">2026.08.13</div>
+      </div>
+      <span class="summer-card-chevron">▼</span>
+    </div>
+    <div class="summer-card-body" id="dateCardBody_0813"></div>
   </div>
 
   <!-- 曜日別セクション -->
@@ -829,6 +916,82 @@ const SUMMER_SECTIONS = [
 ];
 const SUMMER_STATE_KEYS = SUMMER_SECTIONS.flatMap(sec => sec.items.map(item => item.stateKey));
 
+// 日付別カード定義
+const DATE_CARDS = [
+  {
+    id: '0808', title: '8月8日（土）', date: '2026.08.08',
+    todayItems: [
+      { label: '国語読解力トレーニング',     stateKey: 'date_0808_dokkai' },
+      { label: 'どんぐり先生',               stateKey: 'date_0808_donguri' },
+      { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0808_yondemi' },
+    ]
+  },
+  {
+    id: '0809', title: '8月9日（日）', date: '2026.08.09',
+    todayItems: [
+      { label: '最レ算数 ２回目',           stateKey: 'date_0809_saile2' },
+      { label: '最レ算数　復習テスト',       stateKey: 'date_0809_saile_test' },
+      { label: '公文算数',                   stateKey: 'date_0809_kumon' },
+      { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0809_yondemi' },
+    ]
+  },
+  {
+    id: '0810', title: '8月10日（月）', date: '2026.08.10',
+    todayItems: [
+      { label: 'ベーシック算数　２回目',     stateKey: 'date_0810_sansu2' },
+      { label: 'ベーシック算数　復習テスト', stateKey: 'date_0810_sansu_test' },
+      { label: '公文算数',                   stateKey: 'date_0810_kumon' },
+      { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0810_yondemi' },
+    ]
+  },
+  {
+    id: '0811', title: '8月11日（火）', date: '2026.08.11',
+    todayItems: [
+      { label: '漢字・四字熟語/ことわざ/慣用句 解き直し', stateKey: 'date_0811_kanji_k' },
+      { label: '国語読解力トレーニング',     stateKey: 'date_0811_dokkai' },
+      { label: 'どんぐり先生',               stateKey: 'date_0811_donguri' },
+      { label: '公文算数',                   stateKey: 'date_0811_kumon' },
+      { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0811_yondemi' },
+    ]
+  },
+  {
+    id: '0812', title: '8月12日（水）', date: '2026.08.12',
+    todayItems: [
+      { label: '国語読解力トレーニング／どんぐり先生', stateKey: 'date_0812_dokkai_d' },
+      { label: '公文算数',                   stateKey: 'date_0812_kumon' },
+      { label: '読書　ヨンデミ先生に報告',   stateKey: 'date_0812_yondemi' },
+    ]
+  },
+  {
+    id: '0813', title: '8月13日（木）', date: '2026.08.13',
+    todayItems: []
+  },
+];
+
+function makeDateSections(card) {
+  const sections = [
+    {
+      label: '☀️ 毎朝',
+      items: [
+        { label: '日々計算',               type: 'normal', stateKey: `date_${card.id}_keisan`, itemIdx: 0 },
+        { label: '学びクエスト',            type: 'normal', stateKey: `date_${card.id}_manabi`, itemIdx: 0, url: 'https://sayurihabuka.github.io/ao-learning-quest/' },
+        { label: 'タブレットでAnkiをやる', type: 'normal', stateKey: `date_${card.id}_anki`,   itemIdx: 0 },
+      ]
+    },
+  ];
+  if (card.todayItems && card.todayItems.length > 0) {
+    sections.push({
+      label: '📋 本日のやること',
+      items: card.todayItems.map(item => ({ ...item, type: 'normal', itemIdx: 0 }))
+    });
+  }
+  return sections;
+}
+
+const DATE_STATE_KEYS = DATE_CARDS.flatMap(card =>
+  makeDateSections(card).flatMap(sec => sec.items.map(item => item.stateKey))
+);
+
 
 // ===================================================
 // STATE
@@ -932,6 +1095,16 @@ function applyResets(firebaseData) {
     catStates[key] = st;
   });
 
+  // 日付別カードキー（リセットなし・永続）
+  DATE_STATE_KEYS.forEach(key => {
+    const fbKey = getFirebaseKey(key);
+    const st = data[fbKey];
+    const recentChange = localChangeTimes[key] && (now - localChangeTimes[key] < LOCAL_GRACE_MS);
+    if (!recentChange) {
+      catStates[key] = (st && Array.isArray(st.checked)) ? st : { checked: [false], lastResetTs: 0 };
+    }
+  });
+
   // リセットが必要なキーをまとめて1回で書き込む（onValue の連鎖を抑制）
   if (Object.keys(batchUpdate).length > 0) {
     update(checklistRef, batchUpdate).catch(e => console.error('Firebase batch update error:', e));
@@ -962,12 +1135,15 @@ function itemRowHTML(item, rowId) {
     : '';
   const labelClass = item.type === 'red' ? 'item-label type-red'
     : item.type === 'blue' ? 'item-label type-blue' : 'item-label';
+  const linkHTML = item.url
+    ? `<a href="${item.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="item-link-btn">🔗 開く</a>`
+    : '';
   return `
     <div class="item-row${checkedClass}" id="${rowId}"
          onclick="toggleWeekItem('${rowId}', '${item.stateKey}', ${item.itemIdx})">
       <div class="custom-cb"><span class="check-icon">✓</span></div>
       <span class="${labelClass}">${item.label}</span>
-      ${badgeHTML}
+      ${badgeHTML}${linkHTML}
     </div>`;
 }
 
@@ -1043,9 +1219,18 @@ function toggleWeekItem(rowId, stateKey, itemIdx) {
 // type="module" 内では onclick="..." からグローバル関数が呼べないため公開
 window.toggleWeekItem = toggleWeekItem;
 window.toggleDay = toggleDay;
-window.toggleSummerCard = function() {
-  document.getElementById('summerCard').classList.toggle('collapsed');
+function openTodayDateCard() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const card = document.getElementById(`dateCard_${month}${day}`);
+  if (card) card.classList.remove('collapsed');
+}
+
+window.toggleCard = function(id) {
+  document.getElementById(id).classList.toggle('collapsed');
 };
+window.toggleSummerCard = function() { window.toggleCard('summerCard'); };
 
 // ===================================================
 // PROGRESS
@@ -1129,6 +1314,34 @@ function checkResets() {
   }
 }
 
+function buildDateCards() {
+  DATE_CARDS.forEach(card => {
+    const body = document.getElementById(`dateCardBody_${card.id}`);
+    if (!body) return;
+    const sections = makeDateSections(card);
+    let html = '';
+    sections.forEach((sec, si) => {
+      html += `<div class="sub-section-label">${sec.label}</div>`;
+      sec.items.forEach((item, ii) => {
+        html += itemRowHTML(item, `date-row-${card.id}-${si}-${ii}`);
+      });
+    });
+    body.innerHTML = html;
+  });
+}
+
+function rebuildDateCardRows() {
+  DATE_CARDS.forEach(card => {
+    const sections = makeDateSections(card);
+    sections.forEach((sec, si) => {
+      sec.items.forEach((item, ii) => {
+        const row = document.getElementById(`date-row-${card.id}-${si}-${ii}`);
+        if (row) isChecked(item.stateKey, item.itemIdx) ? row.classList.add('checked') : row.classList.remove('checked');
+      });
+    });
+  });
+}
+
 function buildSummerCard() {
   const body = document.getElementById('summerCardBody');
   let html = '';
@@ -1161,6 +1374,7 @@ function rebuildAllRows() {
     });
   });
   rebuildSummerRows();
+  rebuildDateCardRows();
 }
 
 // ===================================================
@@ -1202,6 +1416,8 @@ onValue(checklistRef, snapshot => {
   if (!uiBuilt) {
     buildDays();       // 初回のみDOM構築
     buildSummerCard(); // 夏期講習カード構築
+    buildDateCards();  // 日付別カード構築
+    openTodayDateCard();
     uiBuilt = true;
   } else {
     rebuildAllRows(); // 他デバイスからの変更をUIに反映
