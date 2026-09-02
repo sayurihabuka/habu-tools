@@ -498,7 +498,7 @@ const checklistRef = ref(db, 'checklist');
 // DATA
 // ===================================================
 
-const DAILY_KEYS = ['piano', 'keisan', 'goi', 'kumon', 'anki', 'dokusho', 'kanken', 'kanken_review'];
+const DAILY_KEYS = ['piano', 'keisan', 'goi', 'kumon', 'anki', 'dokusho', 'kanken', 'kanken_review', 'dokkai'];
 const DAILY_RESET = { day: 1, hour: 0 }; // 月曜00:00
 
 function makeMorning(dayId, extraItems = []) {
@@ -542,6 +542,7 @@ const DAYS = [
           { label: '英語 レッスン宿題',                    type: 'normal', stateKey: 'eigo',             itemIdx: 0 },
           { label: '英語 書き取り宿題',                    type: 'normal', stateKey: 'eigo',             itemIdx: 1 },
           { label: '漢検トレーニング（新規ページ）',                     type: 'normal', stateKey: 'daily_mon_kanken', itemIdx: 0 },
+          { label: '読解力トレーニング',                                 type: 'normal', stateKey: 'daily_mon_dokkai', itemIdx: 0 },
         ]
       },
       makeEvening('mon'),
@@ -562,6 +563,7 @@ const DAYS = [
           { label: 'ベーシック算数 確認', type: 'blue',   stateKey: 'sansu',            itemIdx: 4 },
           { label: '英語 レッスン予習',   type: 'normal', stateKey: 'eigo',             itemIdx: 2 },
           { label: '漢検トレーニング（新規ページ）',    type: 'normal', stateKey: 'daily_tue_kanken', itemIdx: 0 },
+          { label: '読解力トレーニング',               type: 'normal', stateKey: 'daily_tue_dokkai', itemIdx: 0 },
         ]
       },
       makeEvening('tue'),
@@ -670,6 +672,7 @@ const DAYS = [
         items: [
           { label: '最レ算数 応用C',   type: 'normal', stateKey: 'saile',            itemIdx: 2 },
           { label: '漢検トレーニング（新規ページ）', type: 'normal', stateKey: 'daily_sun_kanken', itemIdx: 0 },
+          { label: '読解力トレーニング',            type: 'normal', stateKey: 'daily_sun_dokkai', itemIdx: 0 },
           { label: '週末日記',         type: 'normal', stateKey: 'daily_sun_nikki',  itemIdx: 0 },
         ]
       },
