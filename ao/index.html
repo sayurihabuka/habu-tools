@@ -537,7 +537,8 @@ const DAYS = [
       {
         label: '📚 学習',
         items: [
-          { label: '最レ算数 解き直し',                    type: 'red',    stateKey: 'saile',  itemIdx: 3 },
+          { label: '最レ算数 解き直し(×のみ)',               type: 'red',    stateKey: 'saile',  itemIdx: 3 },
+          { label: 'ベーシック算数 解き直し(全部)',          type: 'red',    stateKey: 'sansu',  itemIdx: 6 },
           { label: '漢字・四字熟語/ことわざ/慣用句　確認', type: 'blue',   stateKey: 'kokugo', itemIdx: 7 },
           { label: '英語 レッスン宿題',                    type: 'normal', stateKey: 'eigo',             itemIdx: 0 },
           { label: '英語 書き取り宿題',                    type: 'normal', stateKey: 'eigo',             itemIdx: 1 },
@@ -560,8 +561,9 @@ const DAYS = [
       {
         label: '📚 学習',
         items: [
-          { label: 'ベーシック算数 確認', type: 'blue',   stateKey: 'sansu',            itemIdx: 4 },
-          { label: '英語 レッスン予習',   type: 'normal', stateKey: 'eigo',             itemIdx: 2 },
+          { label: 'ベーシック算数 確認',               type: 'blue',   stateKey: 'sansu', itemIdx: 4 },
+          { label: '最レ算数解き直し(×以外と昨日の×)', type: 'red',    stateKey: 'saile', itemIdx: 5 },
+          { label: '英語 レッスン予習',               type: 'normal', stateKey: 'eigo',  itemIdx: 2 },
           { label: '漢検トレーニング（新規ページ）',    type: 'normal', stateKey: 'daily_tue_kanken', itemIdx: 0 },
           { label: '読解力トレーニング',               type: 'normal', stateKey: 'daily_tue_dokkai', itemIdx: 0 },
         ]
@@ -583,6 +585,7 @@ const DAYS = [
         items: [
           { label: 'ベーシック算数 基礎A',                         type: 'normal', stateKey: 'sansu',  itemIdx: 0 },
           { label: 'ベーシック算数 応用B',                         type: 'normal', stateKey: 'sansu',  itemIdx: 1 },
+          { label: 'ベーシック算数 チャレンジ',                    type: 'normal', stateKey: 'sansu',  itemIdx: 5 },
           { label: 'ベーシック国語 漢字・四字熟語/ことわざ/慣用句', type: 'normal', stateKey: 'kokugo', itemIdx: 2 },
           { label: '英語 予習',                                    type: 'normal', stateKey: 'eigo',   itemIdx: 3 },
         ]
@@ -622,9 +625,9 @@ const DAYS = [
       {
         label: '📚 学習',
         items: [
-          { label: 'ベーシック算数 チャレンジ', type: 'normal', stateKey: 'sansu',  itemIdx: 5 },
-          { label: 'ベーシック国語 復習テスト', type: 'normal', stateKey: 'kokugo', itemIdx: 4 },
-          { label: 'ベーシック算数 復習テスト', type: 'normal', stateKey: 'sansu',  itemIdx: 2 },
+          { label: 'ベーシック国語 復習テスト',       type: 'normal', stateKey: 'kokugo', itemIdx: 4 },
+          { label: 'ベーシック算数 復習テスト',       type: 'normal', stateKey: 'sansu',  itemIdx: 2 },
+          { label: 'ベーシック算数 チャレンジ(予備日)', type: 'normal', stateKey: 'sansu',  itemIdx: 5 },
         ]
       },
       makeEvening('fri'),
@@ -642,8 +645,8 @@ const DAYS = [
       {
         label: '☀️ 午前',
         items: [
-          { label: '最レ算数 確認',           type: 'blue', stateKey: 'saile', itemIdx: 4 },
-          { label: 'ベーシック算数 解き直し', type: 'red',  stateKey: 'sansu', itemIdx: 3 },
+          { label: '最レ算数 確認(全部)',           type: 'blue', stateKey: 'saile', itemIdx: 4 },
+          { label: 'ベーシック算数 解き直し(×のみ)', type: 'red',  stateKey: 'sansu', itemIdx: 3 },
         ]
       },
       {
@@ -651,6 +654,7 @@ const DAYS = [
         items: [
           { label: '最レ算数 基礎A',                          type: 'normal', stateKey: 'saile',  itemIdx: 0 },
           { label: '最レ算数 応用B',                          type: 'normal', stateKey: 'saile',  itemIdx: 1 },
+          { label: '最レ算数 応用C',                          type: 'normal', stateKey: 'saile',  itemIdx: 6 },
           { label: '文法・語句 解き直し',                     type: 'red',    stateKey: 'kokugo', itemIdx: 5 },
           { label: '漢字・四字熟語/ことわざ/慣用句 解き直し', type: 'red',    stateKey: 'kokugo', itemIdx: 6 },
         ]
@@ -670,7 +674,7 @@ const DAYS = [
       {
         label: '📚 学習',
         items: [
-          { label: '最レ算数 応用C',   type: 'normal', stateKey: 'saile',            itemIdx: 2 },
+          { label: '最レ算数 応用C(予備日)', type: 'normal', stateKey: 'saile', itemIdx: 2 },
           { label: '漢検トレーニング（新規ページ）', type: 'normal', stateKey: 'daily_sun_kanken', itemIdx: 0 },
           { label: '読解力トレーニング',            type: 'normal', stateKey: 'daily_sun_dokkai', itemIdx: 0 },
           { label: '週末日記',         type: 'normal', stateKey: 'daily_sun_nikki',  itemIdx: 0 },
@@ -691,7 +695,7 @@ const CAT_RESET = {
 
 // カテゴリごとのアイテム数
 const CAT_ITEM_COUNT = {
-  kokugo: 8, sansu: 6, saile: 5, eigo: 4,
+  kokugo: 8, sansu: 7, saile: 7, eigo: 4,
 };
 
 // 毎日系（曜日別独立）の全stateKey一覧
