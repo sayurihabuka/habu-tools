@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青の冬休み学習リスト 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e6f1fa;
+    --surface: #ffffff;
+    --surface2: #f5fafe;
+    --border: #d6e5f1;
+    --text: #16304d;
+    --text-muted: #55708c;
+    --winter: #2468a8;
+    --winter-dark: #174a7c;
+    --winter-line: #a9d3ee;
+    --winter-light: #c9e4f6;
+    --shadow: 0 2px 12px rgba(36,104,168,0.10);
+    --shadow-hover: 0 6px 24px rgba(36,104,168,0.18);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+  }
+
+  .wrapper {
+    max-width: 520px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 雪 */
+  .snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .snow span {
+    position: absolute;
+    top: -20px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: snowFall 18s linear infinite;
+  }
+  @keyframes snowFall { to { transform: translate(30px, 110vh); } }
+
+  /* Header */
+  header { text-align: center; margin-bottom: 20px; }
+  .header-badge {
+    display: inline-block;
+    background: var(--winter);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    font-family: 'DM Mono', monospace;
+  }
+  header h1 { font-size: 26px; font-weight: 900; line-height: 1.2; margin-bottom: 6px; }
+  .date-display { font-size: 13px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+  /* Overall progress */
+  .overall-progress {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-label { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+  .progress-bar-wrap { flex: 1; height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--winter), #7cc4ea);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+  }
+  .progress-count { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; color: var(--winter); white-space: nowrap; }
+
+  /* 冬季講習期間カード */
+  .winter-card {
+    --day: #2f86c5;
+    --day-line: var(--winter-line);
+    background: linear-gradient(135deg, #ffffff 0%, #d9edfa 100%);
+    border: 2px solid var(--winter-line);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .winter-card-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .winter-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: var(--winter-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .winter-card-title { flex: 1; }
+  .winter-card-title h2 { font-size: 15px; font-weight: 900; color: var(--winter-dark); }
+  .winter-card-period { font-size: 11px; color: var(--winter); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .winter-card-chevron { font-size: 12px; color: var(--winter); transition: transform 0.2s; }
+  .winter-card.collapsed .winter-card-chevron { transform: rotate(-90deg); }
+  .winter-card-body {
+    border-top: 1px solid var(--winter-line);
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(.4,0,.2,1);
+    max-height: 1200px;
+  }
+  .winter-card.collapsed .winter-card-body { max-height: 0; border-top: none; }
+
+  /* 冬休み期間 */
+  .period-title { font-size: 16px; font-weight: 900; color: var(--winter-dark); margin: 24px 4px 12px; }
+
+  .day-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .day-section:hover { box-shadow: var(--shadow-hover); }
+  .day-section.today { box-shadow: 0 0 0 3px rgba(36,104,168,0.4), var(--shadow-hover); }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    border-left: 5px solid var(--day);
+  }
+  .day-badge {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-weight: 900;
+    line-height: 1;
+    background: var(--day-light);
+    color: var(--day);
+  }
+  .day-badge .day-jp { font-size: 16px; }
+  .day-badge .day-sub { font-size: 8px; font-family: 'DM Mono', monospace; opacity: 0.7; margin-top: 1px; }
+  .day-title-wrap { flex: 1; }
+  .day-title-wrap h2 { font-size: 15px; font-weight: 900; color: var(--day-dark); }
+  .day-subtitle { font-size: 11px; margin-top: 2px; font-weight: 500; color: var(--day-dark); }
+  .day-progress-mini {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    background: var(--day-light);
+    color: var(--day-dark);
+  }
+  .today-tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: var(--winter);
+    color: white;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+  }
+  .day-done-badge {
+    display: none;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #d4f7e8;
+    color: #15803d;
+  }
+  .day-section.all-done .day-done-badge { display: inline-flex; }
+  .day-chevron { font-size: 12px; color: var(--text-muted); transition: transform 0.2s; flex-shrink: 0; }
+  .day-section.collapsed .day-chevron { transform: rotate(-90deg); }
+  .day-items { overflow: hidden; transition: max-height 0.4s cubic-bezier(.4,0,.2,1); max-height: 2000px; }
+  .day-section.collapsed .day-items { max-height: 0; }
+
+  /* 曜日カラー（青・空共通） */
+  .day-mon { --day: #f857a6; --day-light: #ffe0f3; --day-dark: #be185d; --day-line: #f9a8d4; }
+  .day-tue { --day: #f97316; --day-light: #fff0e6; --day-dark: #c2410c; --day-line: #fdba74; }
+  .day-wed { --day: #3b6ef8; --day-light: #dce8ff; --day-dark: #1d4ed8; --day-line: #93c5fd; }
+  .day-thu { --day: #22c97c; --day-light: #d4f7e8; --day-dark: #15803d; --day-line: #6ee7b7; }
+  .day-fri { --day: #f59e0b; --day-light: #fef3c7; --day-dark: #b45309; --day-line: #fcd34d; }
+  .day-sat { --day: #8b5cf6; --day-light: #ede9fe; --day-dark: #6d28d9; --day-line: #c4b5fd; }
+  .day-sun { --day: #ef4444; --day-light: #fee2e2; --day-dark: #b91c1c; --day-line: #fca5a5; }
+
+  /* Item row */
+  .sub-section-label {
+    padding: 7px 18px 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+    border-bottom: 1px dashed var(--border);
+  }
+  .item-row {
+    display: flex;
+    align-items: center;
+    padding: 11px 18px 11px 40px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .item-row:last-child { border-bottom: none; }
+  .item-row:hover, .item-row.checked { background: var(--surface2); }
+  .custom-cb {
+    width: 22px; height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--day-line);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s cubic-bezier(.4,0,.2,1);
+    background: white;
+  }
+  .item-row.checked .custom-cb { border-color: transparent; background: var(--day); }
+  .check-icon {
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(.4,0,.2,1);
+    font-size: 13px;
+    color: white;
+    font-weight: 700;
+  }
+  .item-row.checked .check-icon { opacity: 1; transform: scale(1); }
+  .item-label { flex: 1; font-size: 14px; font-weight: 500; transition: all 0.2s; line-height: 1.4; }
+  .item-label.type-red { color: #e53935; font-weight: 700; }
+  .item-label.type-blue { color: #1565c0; font-weight: 700; }
+  .item-row.checked .item-label { text-decoration: line-through; color: var(--text-muted); }
+  .item-type-badge { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 20px; flex-shrink: 0; }
+  .badge-red { background: #fde8e8; color: #e53935; border: 1.5px solid #f8a8a8; }
+  .badge-blue { background: #e3eeff; color: #1565c0; border: 1.5px solid #90b4f8; }
+  .item-row.checked .item-type-badge { opacity: 0.4; }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    font-size: 20px;
+    animation: confettiDrop 1.2s ease-in forwards;
+  }
+  @keyframes confettiDrop {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(80px) rotate(360deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snow, .confetti { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true">
+  <span style="left:5%;animation-delay:-2s"></span>
+  <span style="left:14%;animation-delay:-11s;animation-duration:23s"></span>
+  <span style="left:25%;animation-delay:-6s"></span>
+  <span style="left:36%;animation-delay:-15s;animation-duration:21s"></span>
+  <span style="left:47%;animation-delay:-9s"></span>
+  <span style="left:58%;animation-delay:-4s;animation-duration:25s"></span>
+  <span style="left:69%;animation-delay:-13s"></span>
+  <span style="left:78%;animation-delay:-18s;animation-duration:22s"></span>
+  <span style="left:87%;animation-delay:-7s"></span>
+  <span style="left:95%;animation-delay:-16s;animation-duration:20s"></span>
+</div>
+
+<div class="wrapper">
+  <header>
+    <div class="header-badge">WINTER 2026</div>
+    <h1>⛄ 青の冬休み学習リスト</h1>
+    <div class="date-display" id="dateDisplay"></div>
+  </header>
+
+  <div class="overall-progress">
+    <span class="progress-label">TODAY</span>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="overallBar"></div>
+    </div>
+    <span class="progress-count" id="overallCount">0 / 0</span>
+  </div>
+
+  <!-- 冬季講習期間 -->
+  <div class="winter-card" id="winterCard">
+    <div class="winter-card-header" onclick="toggleWinterCard()">
+      <div class="winter-card-icon">❄️</div>
+      <div class="winter-card-title">
+        <h2>冬季講習期間</h2>
+        <div class="winter-card-period">12/26〜12/28</div>
+      </div>
+      <span class="winter-card-chevron">▼</span>
+    </div>
+    <div class="winter-card-body" id="winterCardBody"></div>
+  </div>
+
+  <!-- 冬休み期間 -->
+  <div class="winter-card" id="holidayCard">
+    <div class="winter-card-header" onclick="toggleHolidayCard()">
+      <div class="winter-card-icon">☃️</div>
+      <div class="winter-card-title">
+        <h2>冬休み期間</h2>
+      </div>
+      <span class="winter-card-chevron">▼</span>
+    </div>
+    <div class="winter-card-body" id="holidayCardBody"></div>
+  </div>
+
+  <!-- 曜日別リスト（非表示）
+  <h2 class="period-title">☃️ 冬休み期間</h2>
+  <div id="daysContainer"></div>
+  -->
+</div>
+
+<script type="module">
+// ===================================================
+// FIREBASE
+// ===================================================
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, set, update, onValue } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+// Realtime Database だけを使うため、APIキーは書かない
+const app = initializeApp({
+  databaseURL: "https://hahuka-tools-default-rtdb.firebaseio.com",
+  projectId: "hahuka-tools",
+});
+const db = getDatabase(app);
+const checklistRef = ref(db, 'checklist');
+
+// ===================================================
+// DATA
+// ===================================================
+const item = (label, stateKey, itemIdx = 0, type = 'normal') => ({ label, stateKey, itemIdx, type });
+
+function makeMorning(dayId, extraItems = []) {
+  return {
+    label: '☀️ 毎朝',
+    items: [
+      item('日々計算', `daily_${dayId}_keisan`),
+      item('青のまなびクエスト（語彙力UP1300）', `daily_${dayId}_goi`),
+      item('タブレットでAnkiをやる', `daily_${dayId}_anki`),
+      ...extraItems,
+    ]
+  };
+}
+const kankenReview = dayId => item('漢検トレーニング（復習）', `daily_${dayId}_kanken_review`);
+const kankenAndDokkai = dayId => [
+  item('漢検トレーニング（新規ページ）', `daily_${dayId}_kanken`),
+  item('読解力トレーニング', `daily_${dayId}_dokkai`),
+];
+function makeEvening(dayId) {
+  return {
+    label: '⛄ 毎日',
+    items: [
+      item('ピアノ', `daily_${dayId}_piano`),
+      item('公文', `daily_${dayId}_kumon`),
+      item('読書', `daily_${dayId}_dokusho`),
+    ]
+  };
+}
+
+// 曜日別データ
+const DAYS = [
+  {
+    id: 'mon', dayIndex: 1, label: '月', subtitle: '',
+    sections: [
+      makeMorning('mon'),
+      { label: '🌞 午前中', items: [
+        item('最レ算数 解き直し(×のみ)', 'saile', 3, 'red'),
+        item('ベーシック算数 解き直し(全部)', 'sansu', 6, 'red'),
+        item('漢字・四字熟語/ことわざ/慣用句　確認', 'kokugo', 7, 'blue'),
+        item('英語 レッスン宿題', 'eigo', 0),
+        item('英語 書き取り宿題', 'eigo', 1),
+      ]},
+      { label: '🌙 午後', items: kankenAndDokkai('mon') },
+      makeEvening('mon'),
+    ]
+  },
+  {
+    id: 'tue', dayIndex: 2, label: '火', subtitle: '公文',
+    sections: [
+      makeMorning('tue'),
+      { label: '🌞 午前中', items: [
+        item('ベーシック算数 確認', 'sansu', 4, 'blue'),
+        item('最レ算数解き直し(×以外と昨日の×)', 'saile', 5, 'red'),
+        item('英語 レッスン予習', 'eigo', 2),
+      ]},
+      { label: '🌙 午後', items: kankenAndDokkai('tue') },
+      makeEvening('tue'),
+    ]
+  },
+  {
+    id: 'wed', dayIndex: 3, label: '水', subtitle: '希ベーシック',
+    sections: [
+      makeMorning('wed', [kankenReview('wed')]),
+      { label: '🌞 午前中', items: [
+        item('ベーシック国語 漢字・四字熟語/ことわざ/慣用句', 'kokugo', 2),
+        item('英語 予習', 'eigo', 3),
+      ]},
+      { label: '🌙 午後', items: [
+        item('ベーシック算数 基礎A', 'sansu', 0),
+        item('ベーシック算数 応用B', 'sansu', 1),
+        item('ベーシック算数 チャレンジ', 'sansu', 5),
+      ]},
+      makeEvening('wed'),
+    ]
+  },
+  {
+    id: 'thu', dayIndex: 4, label: '木', subtitle: '英語',
+    sections: [
+      makeMorning('thu', [kankenReview('thu')]),
+      { label: '🌞 午前中', items: [
+        item('ベーシック国語 大問１・大問２', 'kokugo', 0),
+        item('ベーシック国語 文法・語句', 'kokugo', 1),
+      ]},
+      { label: '🌙 午後', items: [
+        item('ベーシック国語 書き写し', 'kokugo', 3),
+      ]},
+      makeEvening('thu'),
+    ]
+  },
+  {
+    id: 'fri', dayIndex: 5, label: '金', subtitle: 'ピアノ・公文',
+    sections: [
+      makeMorning('fri', [kankenReview('fri')]),
+      { label: '🌞 午前中', items: [
+        item('ベーシック国語 復習テスト', 'kokugo', 4),
+        item('ベーシック算数 復習テスト', 'sansu', 2),
+      ]},
+      { label: '🌙 午後', items: [
+        item('ベーシック算数 チャレンジ(予備日)', 'sansu', 5),
+      ]},
+      makeEvening('fri'),
+    ]
+  },
+  {
+    id: 'sat', dayIndex: 6, label: '土', subtitle: '希最レ',
+    sections: [
+      makeMorning('sat', [kankenReview('sat')]),
+      { label: '🌞 午前中', items: [
+        item('最レ算数 確認(全部)', 'saile', 4, 'blue'),
+        item('ベーシック算数 解き直し(×のみ)', 'sansu', 3, 'red'),
+      ]},
+      { label: '🌙 午後', items: [
+        item('最レ算数 基礎A', 'saile', 0),
+        item('最レ算数 応用B', 'saile', 1),
+        item('最レ算数 応用C', 'saile', 6),
+        item('文法・語句 解き直し', 'kokugo', 5, 'red'),
+        item('漢字・四字熟語/ことわざ/慣用句 解き直し', 'kokugo', 6, 'red'),
+      ]},
+      makeEvening('sat'),
+    ]
+  },
+  {
+    id: 'sun', dayIndex: 0, label: '日', subtitle: '',
+    sections: [
+      makeMorning('sun'),
+      { label: '🌞 午前中', items: [
+        item('最レ算数 応用C(予備日)', 'saile', 2),
+        item('週末日記', 'daily_sun_nikki'),
+      ]},
+      { label: '🌙 午後', items: kankenAndDokkai('sun') },
+      makeEvening('sun'),
+    ]
+  },
+];
+
+// 冬季講習期間（12/26〜12/28）
+const WINTER_SECTIONS = [
+  { label: '☀️ 毎朝', items: [
+    item('日々計算', 'winter_keisan'),
+    item('青のまなびクエスト', 'winter_goi'),
+    item('タブレットでAnkiをやる', 'winter_anki'),
+  ]},
+  { label: '🌞 午前中', items: [
+    item('昨日の冬季講習の解き直し', 'winter_kainaoshi'),
+    item('希学園の冬季講習', 'winter_juku'),
+    item('ピアノ', 'winter_piano_am'),
+  ]},
+  { label: '🌙 午後', items: [
+    item('今日の宿題', 'winter_shukudai'),
+    item('漢検トレーニング', 'winter_kanken'),
+    item('読解力トレーニング', 'winter_dokkai'),
+    item('進級テスト対策', 'winter_shinkyu'),
+  ]},
+  { label: '⛄ 毎日', items: [
+    item('ピアノ', 'winter_piano'),
+    item('公文', 'winter_kumon'),
+    item('読書', 'winter_dokusho'),
+  ]},
+];
+
+// 冬休み期間（冬季講習期間をコピーして作成）
+const HOLIDAY_SECTIONS = [
+  { label: '☀️ 毎朝', items: [
+    item('日々計算', 'holiday_keisan'),
+    item('青のまなびクエスト', 'holiday_goi'),
+    item('タブレットでAnkiをやる', 'holiday_anki'),
+  ]},
+  { label: '🌞 午前中', items: [
+    item('ピアノ', 'holiday_piano_am'),
+    item('進級テスト対策', 'holiday_shinkyu'),
+    item('漢検トレーニング', 'holiday_kanken'),
+  ]},
+  { label: '🌙 午後', items: [
+    item('読解力トレーニング', 'holiday_dokkai'),
+    item('公開テスト対策', 'holiday_kokai'),
+    item('学校の宿題（習字・漢字テスト対策）', 'holiday_gakko'),
+    item('公文', 'holiday_kumon_pm'),
+  ]},
+  { label: '⛄ 毎日', items: [
+    item('読書＋ヨンデミー先生へ報告', 'holiday_dokusho'),
+    item('ピアノ', 'holiday_piano'),
+    item('公文', 'holiday_kumon'),
+  ]},
+];
+
+// TODAY の進捗に使うリスト：12/26〜12/28 は冬季講習、それ以外は冬休み
+function getTodaySections() {
+  const now = new Date();
+  const isKoshu = now.getMonth() === 11 && now.getDate() >= 26 && now.getDate() <= 28;
+  return isKoshu ? WINTER_SECTIONS : HOLIDAY_SECTIONS;
+}
+
+// ===================================================
+// STATE
+// ===================================================
+// 全キーの項目数とリセット時刻（day なし = 毎日リセット）
+const STATE_CONFIG = {
+  kokugo: { count: 8, day: 3, hour: 18 },
+  sansu:  { count: 7, day: 3, hour: 18 },
+  saile:  { count: 7, day: 6, hour: 18 },
+  eigo:   { count: 4, day: 4, hour: 18 },
+};
+DAYS.forEach(day => day.sections.forEach(sec => sec.items.forEach(({ stateKey }) => {
+  if (stateKey.startsWith('daily_')) STATE_CONFIG[stateKey] = { count: 1, day: 1, hour: 0 }; // 月曜00:00
+})));
+[...WINTER_SECTIONS, ...HOLIDAY_SECTIONS].forEach(sec => sec.items.forEach(({ stateKey }) => {
+  STATE_CONFIG[stateKey] = { count: 1, hour: 1 }; // 毎日 翌日01:00
+}));
+
+const getFirebaseKey = key => `fuyu_2026_${key}`;
+
+function getLastResetTs({ day, hour }, now) {
+  for (let i = 0; i <= 7; i++) {
+    const c = new Date(now);
+    c.setDate(c.getDate() - i);
+    c.setHours(hour, 0, 0, 0);
+    if (c.getTime() <= now && (day === undefined || c.getDay() === day)) return c.getTime();
+  }
+  return 0;
+}
+
+const catStates = {};
+const localChangeTimes = {};  // 先祖返り防止用
+const LOCAL_GRACE_MS = 5000;  // 操作後5秒間はFirebaseからの上書きをブロック
+
+// リセット期限を過ぎたキーを初期化し、まとめて1回で書き込む
+function resetExpired() {
+  const now = Date.now();
+  const batchUpdate = {};
+  Object.entries(STATE_CONFIG).forEach(([key, cfg]) => {
+    const expected = getLastResetTs(cfg, now);
+    if (expected > (catStates[key]?.lastResetTs || 0)) {
+      catStates[key] = { checked: Array(cfg.count).fill(false), lastResetTs: expected };
+      batchUpdate[getFirebaseKey(key)] = catStates[key];
+    }
+  });
+  if (Object.keys(batchUpdate).length === 0) return false;
+  update(checklistRef, batchUpdate).catch(e => console.error('Firebase batch update error:', e));
+  return true;
+}
+
+function applyFirebaseData(data) {
+  const now = Date.now();
+  Object.keys(STATE_CONFIG).forEach(key => {
+    if (now - (localChangeTimes[key] || 0) < LOCAL_GRACE_MS) return;
+    const st = data?.[getFirebaseKey(key)];
+    if (st && Array.isArray(st.checked)) catStates[key] = st;
+  });
+  resetExpired();
+}
+
+const isChecked = (stateKey, itemIdx) => catStates[stateKey]?.checked[itemIdx] ?? false;
+
+function setChecked(stateKey, itemIdx, val) {
+  localChangeTimes[stateKey] = Date.now();
+  const cfg = STATE_CONFIG[stateKey];
+  catStates[stateKey] ??= {
+    checked: Array(cfg.count).fill(false),
+    lastResetTs: getLastResetTs(cfg, Date.now()),
+  };
+  catStates[stateKey].checked[itemIdx] = val;
+  set(ref(db, `checklist/${getFirebaseKey(stateKey)}`), catStates[stateKey])
+    .catch(e => console.error('Firebase save error:', e));
+}
+
+// ===================================================
+// BUILD UI
+// ===================================================
+const BADGES = {
+  red:  '<span class="item-type-badge badge-red">🔴 解き直し</span>',
+  blue: '<span class="item-type-badge badge-blue">🔵 最終確認</span>',
+};
+
+function sectionsHTML(sections) {
+  return sections.map(sec => `
+    <div class="sub-section-label">${sec.label}</div>
+    ${sec.items.map(it => `
+      <div class="item-row" data-key="${it.stateKey}" data-idx="${it.itemIdx}"
+           onclick="toggleItem('${it.stateKey}', ${it.itemIdx})">
+        <div class="custom-cb"><span class="check-icon">✓</span></div>
+        <span class="item-label type-${it.type}">${it.label}</span>
+        ${BADGES[it.type] || ''}
+      </div>`).join('')}`).join('');
+}
+
+function buildUI() {
+  document.getElementById('winterCardBody').innerHTML = sectionsHTML(WINTER_SECTIONS);
+  document.getElementById('holidayCardBody').innerHTML = sectionsHTML(HOLIDAY_SECTIONS);
+
+  const daysContainer = document.getElementById('daysContainer');
+  if (!daysContainer) return; // 曜日別リストが非表示のとき
+  const todayIdx = new Date().getDay();
+  daysContainer.innerHTML = DAYS.map(day => {
+    const isToday = day.dayIndex === todayIdx;
+    return `
+      <div class="day-section day-${day.id} ${isToday ? 'today' : 'collapsed'}" id="day-${day.id}">
+        <div class="day-header" onclick="toggleDay('${day.id}')">
+          <div class="day-badge">
+            <span class="day-jp">${day.label}</span>
+            <span class="day-sub">${day.id.toUpperCase()}</span>
+          </div>
+          <div class="day-title-wrap">
+            <h2>${day.label}曜日</h2>
+            ${day.subtitle ? `<div class="day-subtitle">${day.subtitle}</div>` : ''}
+          </div>
+          ${isToday ? '<span class="today-tag">TODAY</span>' : ''}
+          <span class="day-done-badge">✓ 完了</span>
+          <span class="day-progress-mini" id="mini-day-${day.id}"></span>
+          <span class="day-chevron">▼</span>
+        </div>
+        <div class="day-items">${sectionsHTML(day.sections)}</div>
+      </div>`;
+  }).join('');
+}
+
+// チェック状態と進捗を画面に反映
+function render() {
+  document.querySelectorAll('.item-row').forEach(row => {
+    row.classList.toggle('checked', isChecked(row.dataset.key, Number(row.dataset.idx)));
+  });
+
+  const countItems = sections => {
+    const items = sections.flatMap(sec => sec.items);
+    return { total: items.length, done: items.filter(it => isChecked(it.stateKey, it.itemIdx)).length };
+  };
+
+  const today = countItems(getTodaySections());
+  document.getElementById('overallBar').style.width = `${(today.done / today.total * 100).toFixed(1)}%`;
+  document.getElementById('overallCount').textContent = `${today.done} / ${today.total}`;
+
+  DAYS.forEach(day => {
+    const section = document.getElementById(`day-${day.id}`);
+    if (!section) return; // 曜日別リストが非表示のとき
+    const { total, done } = countItems(day.sections);
+    document.getElementById(`mini-day-${day.id}`).textContent = `${done}/${total}`;
+    section.classList.toggle('all-done', done === total);
+  });
+}
+
+// ===================================================
+// TOGGLE（onclick から呼ぶためグローバル公開）
+// ===================================================
+window.toggleItem = (stateKey, itemIdx) => {
+  const next = !isChecked(stateKey, itemIdx);
+  setChecked(stateKey, itemIdx, next);
+  if (next) spawnConfetti();
+  render();
+};
+window.toggleDay = dayId => document.getElementById(`day-${dayId}`).classList.toggle('collapsed');
+window.toggleWinterCard = () => document.getElementById('winterCard').classList.toggle('collapsed');
+window.toggleHolidayCard = () => document.getElementById('holidayCard').classList.toggle('collapsed');
+
+// ===================================================
+// CONFETTI & DATE
+// ===================================================
+function spawnConfetti() {
+  const emojis = ['❄️', '⛄', '✨', '🌟', '🎉'];
+  for (let i = 0; i < 5; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = (20 + Math.random() * 60) + 'vw';
+    el.style.top = (Math.random() * 40 + 20) + 'vh';
+    el.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+}
+
+function updateDate() {
+  const now = new Date();
+  const days = ['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'];
+  document.getElementById('dateDisplay').textContent =
+    `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${days[now.getDay()]}`;
+}
+
+// ===================================================
+// INIT
+// ===================================================
+updateDate();
+buildUI();
+render();
+setInterval(updateDate, 60000);
+
+// Firebase リアルタイム同期
+let synced = false;
+onValue(checklistRef, snapshot => {
+  synced = true;
+  applyFirebaseData(snapshot.val());
+  render();
+}, error => console.error('Firebase onValue error:', error));
+
+// 1分ごとにリセット期限をチェック（初回同期の前は、保存済みデータを消さないよう何もしない）
+setInterval(() => {
+  if (synced && resetExpired()) render();
+}, 60000);
+</script>
+</body>
+</html>
