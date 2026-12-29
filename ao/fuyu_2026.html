@@ -310,7 +310,7 @@
     <span class="progress-count" id="overallCount">0 / 0</span>
   </div>
 
-  <!-- 冬季講習期間 -->
+  <!-- 冬季講習期間（非表示）
   <div class="winter-card" id="winterCard">
     <div class="winter-card-header" onclick="toggleWinterCard()">
       <div class="winter-card-icon">❄️</div>
@@ -322,6 +322,7 @@
     </div>
     <div class="winter-card-body" id="winterCardBody"></div>
   </div>
+  -->
 
   <!-- 冬休み期間 -->
   <div class="winter-card" id="holidayCard">
@@ -645,7 +646,8 @@ function sectionsHTML(sections) {
 }
 
 function buildUI() {
-  document.getElementById('winterCardBody').innerHTML = sectionsHTML(WINTER_SECTIONS);
+  const winterCardBody = document.getElementById('winterCardBody');
+  if (winterCardBody) winterCardBody.innerHTML = sectionsHTML(WINTER_SECTIONS); // 非表示のときは何もしない
   document.getElementById('holidayCardBody').innerHTML = sectionsHTML(HOLIDAY_SECTIONS);
 
   const daysContainer = document.getElementById('daysContainer');
